@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="ClauseGuard audits internship offers and PG leases for Indian college students.">
+  <title>ClauseGuard — Contract Red-Flag Auditor</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="page-shell">
+    <header class="hero">
+      <a class="brand" href="/" aria-label="ClauseGuard home">
+        <span class="brand-mark">CG</span>
+        <span>ClauseGuard</span>
+      </a>
+      <p class="eyebrow">AI-powered contract clarity</p>
+      <h1>Know what you’re signing<br><span>before it costs you.</span></h1>
+      <p class="hero-copy">A fast red-flag auditor for Indian college students checking internship offers and PG rental agreements.</p>
+    </header>
+
+    <section id="audit-panel" class="glass-panel audit-panel" aria-labelledby="audit-title">
+      <div class="panel-heading">
+        <div>
+          <p class="step-label">01 / PASTE & AUDIT</p>
+          <h2 id="audit-title">Check your document</h2>
+        </div>
+        <span class="privacy-pill">Private · 7-day reports</span>
+      </div>
+
+      <fieldset class="doc-toggle">
+        <legend>Document type</legend>
+        <label>
+          <input type="radio" name="doc-type" value="Internship Offer" checked>
+          <span>Internship Offer</span>
+        </label>
+        <label>
+          <input type="radio" name="doc-type" value="PG Lease Agreement">
+          <span>PG Lease Agreement</span>
+        </label>
+      </fieldset>
+
+      <div class="sample-grid">
+        <button id="sample-internship" class="sample-btn" type="button">
+          <span>Load Sample</span>
+          <strong>Sketchy Startup Internship</strong>
+        </button>
+        <button id="sample-pg" class="sample-btn" type="button">
+          <span>Load Sample</span>
+          <strong>Strict Salt Lake PG Lease</strong>
+        </button>
+      </div>
+
+      <label class="textarea-label" for="contract-text">Document text</label>
+      <textarea id="contract-text" rows="12" minlength="20" placeholder="Paste the offer letter or lease agreement here…"></textarea>
+      <div class="input-meta">
+        <span id="char-count">0 characters</span>
+        <span>Minimum 20 characters</span>
+      </div>
+
+      <button id="audit-btn" class="primary-btn" type="button">
+        <span class="btn-label">Audit Contract</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+      <p id="form-error" class="form-error" role="alert"></p>
+    </section>
+
+    <section id="results-panel" class="results-panel" hidden aria-live="polite">
+      <div class="results-header">
+        <div>
+          <p class="step-label">02 / AUDIT REPORT</p>
+          <h2>Your red-flag report</h2>
+        </div>
+        <div class="action-bar">
+          <button id="share-btn" class="secondary-btn" type="button">Copy Shareable Link</button>
+          <button id="another-btn" class="ghost-btn" type="button">Audit Another</button>
+        </div>
+      </div>
+
+      <div class="score-grid">
+        <div class="score-card glass-panel">
+          <div id="risk-gauge" class="risk-gauge" role="img" aria-label="Risk score">
+            <div class="gauge-inner">
+              <strong id="risk-score">0</strong>
+              <span>/ 100</span>
+            </div>
+          </div>
+          <div>
+            <p class="score-label">RISK SCORE</p>
+            <span id="verdict-badge" class="verdict-badge">Review needed</span>
+          </div>
+        </div>
+        <div class="summary-card glass-panel">
+          <p class="score-label">THE BIG PICTURE</p>
+          <p id="summary-text"></p>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <article class="document-card glass-panel">
+          <div class="card-heading">
+            <div>
+              <p class="step-label">DOCUMENT PREVIEW</p>
+              <h3>Flagged text</h3>
+            </div>
+            <span id="document-type" class="document-type"></span>
+          </div>
+          <div id="document-preview" class="document-preview"></div>
+        </article>
+
+        <article class="email-card glass-panel">
+          <div class="card-heading">
+            <div>
+              <p class="step-label">NEGOTIATE WITH CONFIDENCE</p>
+              <h3>Ready-to-send email</h3>
+            </div>
+            <button id="copy-email-btn" class="copy-btn" type="button">Copy Email</button>
+          </div>
+          <pre id="email-text"></pre>
+        </article>
+      </div>
+
+      <section class="breakdown-section" aria-labelledby="breakdown-title">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">CLAUSE BREAKDOWN</p>
+            <h2 id="breakdown-title">What needs your attention</h2>
+          </div>
+          <span class="legend">
+            <i class="legend-dot red"></i> Red
+            <i class="legend-dot yellow"></i> Yellow
+            <i class="legend-dot green"></i> Green
+          </span>
+        </div>
+        <div id="clause-list" class="clause-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
