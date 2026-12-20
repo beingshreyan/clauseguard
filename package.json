@@ -1,0 +1,13 @@
+{
+  "name": "clauseguard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A red-flag auditor for Indian college students",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+name = "clauseguard"
+main = "src/index.js"
+compatibility_date = "2025-07-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[ai]
+binding = "AI"
+
+[[kv_namespaces]]
+binding = "REPORTS"
+id = "8cd17d7fab9a478a8771f58aa2416fb6"
